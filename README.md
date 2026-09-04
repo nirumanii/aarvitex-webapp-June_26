@@ -1,4 +1,4 @@
-# Aarvitex WebApp - updated 🚀
+# Aarvitex WebApp - updated one🚀
 
 **DevOps Training Application — [aarvitex.com](https://aarvitex.com)**
 
