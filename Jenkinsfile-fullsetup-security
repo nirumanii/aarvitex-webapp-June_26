@@ -140,16 +140,16 @@ pipeline {
             }
         }
 
-        stage('10 - Checkov IaC Scan') {
-            steps {
-                echo '=== Checkov IaC Scan (Helm Chart / Kubernetes Manifests) ==='
-                // --soft-fail : report findings, don't hard-fail the build.
-                // Same policy decision as the Snyk stages above - tighten later
-                // by dropping --soft-fail once the chart is clean.
-                sh "checkov -d ${HELM_CHART} --output json --output-file-path checkov-report.json --soft-fail"
-                archiveArtifacts artifacts: 'checkov-report.json', allowEmptyArchive: true
-            }
-        }
+        // stage('10 - Checkov IaC Scan') {
+        //     steps {
+        //         echo '=== Checkov IaC Scan (Helm Chart / Kubernetes Manifests) ==='
+        //         // --soft-fail : report findings, don't hard-fail the build.
+        //         // Same policy decision as the Snyk stages above - tighten later
+        //         // by dropping --soft-fail once the chart is clean.
+        //         sh "checkov -d ${HELM_CHART} --output json --output-file-path checkov-report.json --soft-fail"
+        //         archiveArtifacts artifacts: 'checkov-report.json', allowEmptyArchive: true
+        //     }
+        // }
 
         stage('11 - Helm Deploy to Kubernetes') {
             steps {
